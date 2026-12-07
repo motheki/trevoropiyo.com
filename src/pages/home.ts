@@ -1,8 +1,8 @@
 import { page } from "../components/layout";
-import { orbitHero } from "../components/orbit-hero";
+import { type OrbitItem, orbitHero } from "../components/orbit-hero";
 import { projectCard } from "../components/project-card";
-import { projects, roles } from "../content/experience";
-import { postPath, posts } from "../content/posts";
+import { roles } from "../content/experience";
+import { projects } from "../content/projects";
 import { type Html, html } from "../html";
 import { LINKEDIN_URL } from "../site";
 
@@ -54,7 +54,20 @@ export interface HomePageOptions {
 }
 
 export function homePage({ preloadScene }: HomePageOptions): Html {
-  const featured = posts.filter((post) => post.project);
+  const orbitLogos: OrbitItem[] = [
+    ...roles.map((role) => ({
+      id: role.id,
+      name: role.shortName ?? role.company,
+      image: role.logo,
+      theme: role.theme,
+    })),
+    ...projects.map((project) => ({
+      id: project.id,
+      name: project.name,
+      image: project.orbitLogo,
+      theme: project.theme,
+    })),
+  ];
 
   const content = html`
     <section class="hero" data-orbit-stage>
@@ -83,7 +96,7 @@ export function homePage({ preloadScene }: HomePageOptions): Html {
           </div>
           <p class="hero-note">Mobile engineering. Web platforms. Delivery ownership.</p>
         </div>
-        ${orbitHero(featured)}
+        ${orbitHero(orbitLogos)}
       </div>
       <div class="site-container hero-layer">
         <aside class="delivery-panel" aria-labelledby="delivery-title">
@@ -128,8 +141,8 @@ export function homePage({ preloadScene }: HomePageOptions): Html {
         </div>
         <div class="experience-list">
           ${roles.map(
-            ({ title, company, period, summary, highlights, caseStudy }) => html`
-              <article>
+            ({ id, title, company, period, summary, highlights, website }) => html`
+              <article id="${id}">
                 <p class="eyebrow">${period}</p>
                 <h3>${title} · ${company}</h3>
                 <p>${summary}</p>
@@ -142,43 +155,18 @@ export function homePage({ preloadScene }: HomePageOptions): Html {
                   `
                 }
                 ${
-                  caseStudy &&
+                  website &&
                   html`
                     <div class="experience-links">
-                      <a
-                        href="${postPath(caseStudy)}"
-                        class="text-link"
-                        aria-label="Read ${company} case study"
-                      >
-                        Read Case Study <span aria-hidden="true">↗</span>
+                      <a href="${website}" class="text-link" aria-label="Visit ${company}">
+                        Live Site <span aria-hidden="true">↗</span>
                       </a>
-                      ${
-                        caseStudy.project?.website &&
-                        html`
-                          <a
-                            href="${caseStudy.project.website}"
-                            class="text-link secondary-link"
-                            aria-label="Visit ${company}"
-                          >
-                            Live Site <span aria-hidden="true">↗</span>
-                          </a>
-                        `
-                      }
                     </div>
                   `
                 }
               </article>
             `,
           )}
-          <article>
-            <p class="eyebrow">Foundation</p>
-            <h3>Computer Science &amp; Systems</h3>
-            <p>
-              B.S. in Computer Science with a Mathematics minor from Texas Tech University. A
-              systems programming background grounded in IT operations, automation, endpoint
-              management, and production support.
-            </p>
-          </article>
         </div>
       </div>
     </section>
@@ -197,7 +185,7 @@ export function homePage({ preloadScene }: HomePageOptions): Html {
             independently.
           </p>
         </div>
-        <div class="project-grid">${projects.map((post) => projectCard(post))}</div>
+        <div class="project-grid">${projects.map(projectCard)}</div>
       </div>
     </section>
 

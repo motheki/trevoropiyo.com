@@ -1,0 +1,54 @@
+import ambianceLogo from "../images/ambiance-logo.webp?preset=card";
+import ambianceMark from "../images/ambiance-mark-dark.png?preset=orbit";
+import superHnLogo from "../images/super-hn-logo.png?preset=card";
+import superHnOrbitLogo from "../images/super-hn-logo.png?preset=orbit";
+import type { LogoTheme, Picture } from "../picture";
+
+/** A project of my own, shown as a card on the home page. */
+export interface Project {
+  /** The project's place on the home page, as in `/#super-hn`. */
+  id: string;
+  name: string;
+  role: string;
+  category: string;
+  description: string;
+  tags: string[];
+  website?: string;
+  repository?: string;
+  /** The logo on the project's card. */
+  logo: Picture;
+  /** The project's mark, sized for the hero orbit. */
+  orbitLogo: Picture;
+  theme: LogoTheme;
+}
+
+/** Independent projects, in the order they are presented. */
+export const projects: Project[] = [
+  {
+    id: "super-hn",
+    name: "Super HN",
+    role: "Web Development & Deployment",
+    category: "Open Source · Reading Experience",
+    description:
+      "A server-rendered Hacker News reader built with Astro and Cloudflare Workers, with a focus on readable discussions and resilient data access.",
+    tags: ["Astro", "TypeScript", "Cloudflare Workers"],
+    website: "https://superhn.org",
+    repository: "https://github.com/motheki/super-hacker-news",
+    logo: superHnLogo,
+    orbitLogo: superHnOrbitLogo,
+    theme: "light",
+  },
+  {
+    id: "ambiance",
+    name: "Ambiance",
+    role: "Full-Stack Web Development",
+    category: "Sports Data · Web Application",
+    description:
+      "An NFL statistics explorer that connects player histories, team schedules, and game data through a focused, searchable web experience.",
+    tags: ["Next.js", "React", "Convex"],
+    website: "https://ambiance-five.vercel.app",
+    logo: ambianceLogo,
+    orbitLogo: ambianceMark,
+    theme: "light",
+  },
+];

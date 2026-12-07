@@ -1,9 +1,11 @@
 import { expect, it } from "vite-plus/test";
 import { orbitSpecs, projectOrbitPoint, tileSize } from "../src/shared/orbit-layout";
 
-// The home page's logos: one wide wordmark and three square marks.
+// The home page's logos: one wide wordmark and five square marks.
 const tiles = [
   [800, 206],
+  [360, 360],
+  [360, 360],
   [360, 360],
   [360, 360],
   [360, 360],

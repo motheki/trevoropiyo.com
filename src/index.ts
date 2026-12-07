@@ -1,9 +1,7 @@
-import { posts } from "./content/posts";
-import { rssFeed, sitemap, sitemapIndex } from "./feeds";
 import type { Html } from "./html";
-import { blogPostPage } from "./pages/blog";
 import { homePage } from "./pages/home";
 import { notFoundPage } from "./pages/not-found";
+import { sitemap, sitemapIndex } from "./sitemap";
 
 const HTML = "text/html; charset=utf-8";
 const XML = "application/xml; charset=utf-8";
@@ -49,10 +47,6 @@ function movedToHome(request: Request): Response {
 /** Every address the Worker answers. Static files are served before the Worker is reached. */
 const routes = new Map<string, (request: Request) => Response>([
   ["/", home],
-  // The case study index is now the home page's experience and projects sections.
-  ["/blog/", movedToHome],
-  ...posts.map((post) => [`/blog/${post.id}/`, () => respond(blogPostPage(post), HTML)] as const),
-  ["/rss.xml", () => respond(rssFeed(), XML)],
   ["/sitemap-index.xml", () => respond(sitemapIndex(), XML)],
   ["/sitemap-0.xml", () => respond(sitemap(), XML)],
 ]);
@@ -67,11 +61,8 @@ export default {
     const route = routes.get(url.pathname);
     if (route) return route(request);
 
-    // Pages live at addresses with a trailing slash.
-    if (routes.has(`${url.pathname}/`)) {
-      url.pathname += "/";
-      return Response.redirect(url.href, 308);
-    }
+    // The blog is gone: its case studies became the home page's experience and projects.
+    if (url.pathname === "/blog" || url.pathname.startsWith("/blog/")) return movedToHome(request);
 
     return respond(notFoundPage(url.pathname), HTML, 404);
   },

@@ -23,13 +23,6 @@
 .project-card h3 {
   font-size: 1.65rem;
 }
-.project-card h3 a {
-  color: var(--color-body);
-  text-decoration: none;
-}
-.project-card h3 a:hover {
-  color: var(--color-pine);
-}
 .project-role {
   margin: 0.6rem 0 1rem;
   color: var(--color-body);
@@ -79,8 +72,4 @@
   max-width: min(100%, 300px);
   max-height: 120px;
   object-fit: contain;
-}
-.project-visual span {
-  font-family: var(--font-quantico);
-  font-size: 2rem;
 }

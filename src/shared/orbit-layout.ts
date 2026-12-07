@@ -15,8 +15,11 @@ export const ORBIT_SPEED = 0.3;
 
 const INNER_RADIUS = 1.72;
 const RING_SPACING = 0.4;
-const START_ANGLE = 0.35;
-const INCLINATIONS = [0.1, -0.07, 0.05, -0.09];
+// Where the static view shows every tile clear of the central logo.
+const START_ANGLE = 0.07;
+/** How far each ring's tilt is turned from the ring inside it: about half a turn. */
+const NODE_STEP = 3.15;
+const INCLINATIONS = [0.2, -0.14, 0.1, -0.18];
 
 export interface TileSize {
   width: number;
@@ -47,6 +50,8 @@ export function tileSize(imageWidth: number, imageHeight: number): TileSize {
 /**
  * One ring per tile. The widest tiles take the outer rings: a tile crosses the
  * plane of the central slab twice per lap and must clear the slab's corners.
+ * Around the logo, the inner rings' tiles alternate with the outer rings', so
+ * neighbours are a few rings apart and pass each other where the rings bunch up on screen.
  */
 export function orbitSpecs(tiles: TileSize[]): OrbitSpec[] {
   const spacing = tiles.length > 4 ? (RING_SPACING * 3) / (tiles.length - 1) : RING_SPACING;
@@ -55,15 +60,17 @@ export function orbitSpecs(tiles: TileSize[]): OrbitSpec[] {
     .sort((a, b) => a.width - b.width || a.index - b.index)
     .map((entry) => entry.index);
 
+  const innerRings = Math.ceil(tiles.length / 2);
   const specs: OrbitSpec[] = [];
   ringOf.forEach((tileIndex, ring) => {
     const radius = INNER_RADIUS + ring * spacing;
-    const node = ring * 1.9;
+    const node = ring * NODE_STEP;
+    const place = ring < innerRings ? ring * 2 : (ring - innerRings) * 2 + 1;
     specs[tileIndex] = {
       radius,
       // Spread the tiles evenly around the logo. Turning a ring by its node
       // shifts where an angle lands, so add the node back.
-      phase: START_ANGLE + (ring / tiles.length) * Math.PI * 2 + node,
+      phase: START_ANGLE + (place / tiles.length) * Math.PI * 2 + node,
       inclination: INCLINATIONS[ring % INCLINATIONS.length] ?? 0,
       node,
     };
