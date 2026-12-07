@@ -4,14 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "cf dev",
-    "build": "cf build",
-    "deploy": "cf deploy",
-    "deploy:dry": "cf deploy --dry-run",
-    "check": "cf workers types && vp check",
-    "format": "vp fmt",
+    "check": "vp check",
     "test": "vp test",
-    "typecheck": "cf workers types && vp check --no-fmt --no-lint"
+    "dev": "bunx cf@latest dev",
+    "build": "bunx cf@latest build",
+    "deploy": "bunx cf@latest deploy"
   },
   "dependencies": {
     "@fontsource/quantico": "^5.3.1",
