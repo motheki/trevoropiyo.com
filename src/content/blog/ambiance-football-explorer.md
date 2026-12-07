@@ -5,6 +5,7 @@ pubDate: "2026-11-16"
 heroImage: "../../images/ambiance-logo.webp"
 project:
   name: "Ambiance"
+  mark: "../../images/ambiance-mark-dark.png"
   role: "Full-Stack Web Development"
   category: "Sports Data · Web Application"
   order: 4

@@ -45,5 +45,10 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // The hero orbit's three.js chunk is about 600 kB minified. It is loaded on
+      // demand by the homepage only, so it is exempt from the default 500 kB warning.
+      chunkSizeWarningLimit: 700,
+    },
   },
 });

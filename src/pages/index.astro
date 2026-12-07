@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import OrbitHero from "../components/OrbitHero.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { LINKEDIN_URL } from "../consts";
 
@@ -52,8 +53,8 @@ const deliverySteps = [
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <div class="site-container hero-grid">
+  <section class="hero" data-orbit-stage>
+    <div class="site-container hero-layer hero-grid">
       <div>
         <p class="eyebrow">Trevor Opiyo · Software & Product Delivery</p>
         <h1>
@@ -79,6 +80,9 @@ const deliverySteps = [
           Mobile engineering. Web platforms. Delivery ownership.
         </p>
       </div>
+      <OrbitHero projects={projects} />
+    </div>
+    <div class="site-container hero-layer">
       <aside class="delivery-panel" aria-labelledby="delivery-title">
         <div class="panel-heading">
           <span class="panel-marker" aria-hidden="true"></span>
@@ -235,19 +239,35 @@ const deliverySteps = [
 
 <style>
   .hero {
-    padding-block: clamp(4rem, 8vw, 7rem);
+    position: relative;
+    padding-block: clamp(3rem, 6vw, 5rem) clamp(3rem, 6vw, 4.5rem);
     border-bottom: 1px solid var(--line);
+  }
+  /* Glow behind the static logos; the orbit canvas brings its own once it is live. */
+  .hero::before {
+    position: absolute;
+    inset: 0;
     background: radial-gradient(
-      ellipse at 85% 30%,
+      ellipse at 78% 36%,
       #132a45 0%,
-      transparent 60%
+      transparent 55%
     );
+    content: "";
+    transition: opacity 700ms ease;
+  }
+  .hero[data-orbit-live]::before {
+    opacity: 0;
+  }
+  /* Hero content sits above the orbit canvas, which the script places behind it. */
+  .hero-layer {
+    position: relative;
+    z-index: 1;
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: 1.25fr 0.9fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(2.5rem, 6vw, 6rem);
+    gap: clamp(2rem, 4vw, 3.5rem);
   }
   h1 span {
     color: var(--color-pine);
@@ -266,6 +286,7 @@ const deliverySteps = [
   }
   .delivery-panel {
     min-width: 0;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
     border: 1px solid #35506d;
     border-radius: 12px;
     background: rgba(16, 27, 46, 0.8);
@@ -288,18 +309,20 @@ const deliverySteps = [
     background: var(--color-pine);
   }
   ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin: 0;
-    padding: 0 1.5rem;
+    padding: 0;
     list-style: none;
   }
   li {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    padding-block: 1.6rem;
+    padding: 1.5rem;
   }
   li + li {
-    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
   }
   .step-number {
     padding-top: 0.1rem;
@@ -437,6 +460,13 @@ const deliverySteps = [
     color: var(--color-muted);
   }
   @media (max-width: 960px) {
+    .hero::before {
+      background: radial-gradient(
+        ellipse at 50% 62%,
+        #132a45 0%,
+        transparent 55%
+      );
+    }
     .hero-grid {
       grid-template-columns: 1fr;
     }
@@ -445,6 +475,17 @@ const deliverySteps = [
     }
     .delivery-panel {
       max-width: 620px;
+    }
+    ol {
+      grid-template-columns: 1fr;
+      padding-inline: 1.5rem;
+    }
+    li {
+      padding-inline: 0;
+    }
+    li + li {
+      border-top: 1px solid var(--line);
+      border-left: 0;
     }
     .experience-grid {
       gap: 2rem;

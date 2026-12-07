@@ -74,6 +74,33 @@ await test("homepage and index feature all four projects with public links only"
   }
 });
 
+await test("homepage hero orbits every project logo around the company logo", () => {
+  const html = readPage("/");
+  const orbit = html.match(/<orbit-hero\b[\s\S]*?<\/orbit-hero>/)?.[0];
+  assert.ok(orbit, "orbit hero exists");
+  assert.match(html, /<section\b[^>]*data-orbit-stage/, "hero section hosts the canvas");
+  assert.match(orbit, /role="img"[^>]*aria-label="Trevor Opiyo LLC logo orbited by[^"]+"/);
+  assert.equal([...orbit.matchAll(/<img\b[^>]*data-orbit-center/g)].length, 1);
+
+  // The static images double as WebGL textures, and the legend is the keyboard route.
+  const items = [...orbit.matchAll(/data-orbit-item="([^"]+)"/g)].map((match) => match[1]);
+  const links = [...orbit.matchAll(/data-orbit-link="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(items.toSorted(), slugs.toSorted());
+  assert.deepEqual(links, items);
+  for (const slug of slugs) assert.ok(orbit.includes(`href="/blog/${slug}/"`));
+
+  // three.js stays out of the page's own scripts: it loads on demand as a separate chunk.
+  const scripts = readdirSync(join(output, "_astro")).filter((file) => file.endsWith(".js"));
+  const entry = scripts.find((file) => file.startsWith("OrbitHero"));
+  assert.ok(entry && html.includes(entry), "orbit entry script is referenced");
+  assert.ok(readFileSync(join(output, "_astro", entry), "utf8").length < 20_000);
+  assert.ok(
+    scripts.some((file) => file.startsWith("scene.")),
+    "scene chunk is emitted",
+  );
+  assert.ok(!readPage("/blog/").includes("<orbit-hero"), "orbit is homepage-only");
+});
+
 await test("homepage emphasizes shipping, senior role, contracts, and coordination", () => {
   const content = text(readPage("/"));
   for (const phrase of [

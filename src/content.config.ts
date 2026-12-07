@@ -18,6 +18,10 @@ const blog = defineCollection({
       project: z
         .object({
           name: z.string(),
+          // Compact name for tight UI such as the hero orbit legend.
+          shortName: z.string().optional(),
+          // Square mark for the hero orbit; falls back to heroImage.
+          mark: image().optional(),
           role: z.string(),
           category: z.string(),
           order: z.number().int().nonnegative(),
