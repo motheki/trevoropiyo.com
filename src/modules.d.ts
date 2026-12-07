@@ -1,9 +1,5 @@
 // Modules that Vite plugins provide. See build/ for where each comes from.
 
-declare module "*?preset=brand" {
-  const picture: import("./picture").Picture;
-  export default picture;
-}
 declare module "*?preset=emblem" {
   const picture: import("./picture").Picture;
   export default picture;
