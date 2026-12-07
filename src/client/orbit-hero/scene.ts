@@ -458,6 +458,7 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
   // ShaderPass clones the shader's uniforms, so update them through the pass.
   const finishPass = new ShaderPass(FinishShader);
   const finishTime = finishPass.uniforms.uTime as { value: number };
+  const finishFade = finishPass.uniforms.uFade as { value: number[] };
   composer.addPass(renderPass);
   composer.addPass(bloomPass);
   composer.addPass(finishPass);
@@ -524,7 +525,9 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
     camera.updateProjectionMatrix();
 
     // Let the rings spill a little past the slot's sides, but keep them clear of the legend below.
-    const fit = fitSystem(slotRect.width * 1.1, slotRect.height * 0.98, specs, tiles);
+    const fitWidth = slotRect.width * 1.1;
+    const fitHeight = slotRect.height * 0.98;
+    const fit = fitSystem(fitWidth, fitHeight, specs, tiles);
     const unitsPerPixel = VIEW_HEIGHT / height;
     pixelsPerUnit = fit.scale;
     systemScale = fit.scale * unitsPerPixel;
@@ -542,6 +545,16 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
     );
     backdropUniforms.uAspect.value = width / height;
     backdropUniforms.uRadius.value = (Math.max(slotRect.width, slotRect.height) * 0.62) / height;
+
+    // The canvas fades out over the room it has past the system. Where the stage
+    // cuts it short, as at the sides of a phone, a full fade would eat into the tiles.
+    const fade = (room: number, size: number) => MathUtils.clamp(room / size, 0.005, 0.14);
+    finishFade.value = [
+      fade(slotCenter.x - fitWidth / 2 - hostRect.left, hostRect.width),
+      fade(hostRect.bottom - slotCenter.y - fitHeight / 2, hostRect.height),
+      fade(hostRect.right - slotCenter.x - fitWidth / 2, hostRect.width),
+      fade(slotCenter.y - fitHeight / 2 - hostRect.top, hostRect.height),
+    ];
     // gl_PointSize is in drawing-buffer pixels: world size × buffer height ÷ (2 tan(fov/2) × depth).
     dustPointScale.value =
       (0.034 * systemScale * height * ratio) / (2 * Math.tan(MathUtils.degToRad(FOV / 2)));

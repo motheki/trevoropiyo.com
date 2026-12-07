@@ -53,7 +53,7 @@ export function homePage(): Html {
   const content = html`
     <section class="hero" data-orbit-stage>
       <div class="site-container hero-layer hero-grid">
-        <div>
+        <div class="hero-copy">
           <p class="eyebrow">Trevor Opiyo · Software &amp; Product Delivery</p>
           <h1>
             From first scope
