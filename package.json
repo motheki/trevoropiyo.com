@@ -8,7 +8,8 @@
     "test": "vp test",
     "dev": "bunx cf@latest dev",
     "build": "bunx cf@latest build",
-    "deploy": "bunx cf@latest deploy"
+    "deploy": "bunx cf@latest deploy",
+    "previews": "bunx cf@latest previews deploy"
   },
   "dependencies": {
     "@fontsource/quantico": "^5.3.1",
