@@ -1,7 +1,7 @@
 import { posts } from "./content/posts";
 import { rssFeed, sitemap, sitemapIndex } from "./feeds";
 import type { Html } from "./html";
-import { blogIndexPage, blogPostPage } from "./pages/blog";
+import { blogPostPage } from "./pages/blog";
 import { homePage } from "./pages/home";
 import { notFoundPage } from "./pages/not-found";
 
@@ -38,10 +38,19 @@ function home(request: Request): Response {
   return respond(homePage({ preloadScene: !savingData }), HTML, 200, { vary: "Save-Data" });
 }
 
+function movedToHome(request: Request): Response {
+  // Permanent for search engines, while browsers keep checking in case the page returns.
+  return new Response(null, {
+    status: 308,
+    headers: { location: new URL("/", request.url).href, "cache-control": CACHE_CONTROL },
+  });
+}
+
 /** Every address the Worker answers. Static files are served before the Worker is reached. */
 const routes = new Map<string, (request: Request) => Response>([
   ["/", home],
-  ["/blog/", () => respond(blogIndexPage(), HTML)],
+  // The case study index is now the home page's experience and projects sections.
+  ["/blog/", movedToHome],
   ...posts.map((post) => [`/blog/${post.id}/`, () => respond(blogPostPage(post), HTML)] as const),
   ["/rss.xml", () => respond(rssFeed(), XML)],
   ["/sitemap-index.xml", () => respond(sitemapIndex(), XML)],

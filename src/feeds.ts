@@ -46,7 +46,7 @@ export function sitemapIndex(): string {
 }
 
 export function sitemap(): string {
-  const paths = ["/", "/blog/", ...posts.map(postPath)];
+  const paths = ["/", ...posts.map(postPath)];
   const urls = html`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     ${paths.map((path) => html`<url><loc>${absoluteUrl(path)}</loc></url>`)}
   </urlset>`;

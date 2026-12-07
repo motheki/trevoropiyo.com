@@ -2,12 +2,9 @@ import { SELF } from "cloudflare:test";
 import { describe, expect, it } from "vite-plus/test";
 
 const ORIGIN = "https://trevoropiyo.com";
-const CASE_STUDIES = [
-  "athletiq-basketball-technology",
-  "usbn-digital-platform",
-  "super-hn-reader",
-  "ambiance-football-explorer",
-];
+const ROLE_CASE_STUDIES = ["athletiq-basketball-technology", "usbn-digital-platform"];
+const PROJECTS = ["super-hn-reader", "ambiance-football-explorer"];
+const CASE_STUDIES = [...ROLE_CASE_STUDIES, ...PROJECTS];
 
 function get(path: string, init?: RequestInit) {
   return SELF.fetch(`${ORIGIN}${path}`, { redirect: "manual", ...init });
@@ -29,8 +26,28 @@ describe("pages", () => {
     expect(positions).toEqual(positions.toSorted((a, b) => a - b));
   });
 
+  it("lists jobs under experience and my own projects under projects", async () => {
+    const body = await (await get("/")).text();
+    const experience = body.slice(body.indexOf('id="experience"'), body.indexOf('id="projects"'));
+    const projects = body.slice(body.indexOf('id="projects"'), body.indexOf('id="services"'));
+
+    const employers = ["AthletIQ", "United States Basketball Network", "Systel, Inc.", "nVenue"];
+    const positions = employers.map((employer) => experience.indexOf(`· ${employer}</h3>`));
+    expect(positions.every((position) => position > 0)).toBe(true);
+    expect(positions).toEqual(positions.toSorted((a, b) => a - b));
+
+    for (const id of ROLE_CASE_STUDIES) {
+      expect(experience).toContain(`href="/blog/${id}/"`);
+      expect(projects).not.toContain(`href="/blog/${id}/"`);
+    }
+    for (const id of PROJECTS) {
+      expect(projects).toContain(`href="/blog/${id}/"`);
+      expect(experience).not.toContain(`href="/blog/${id}/"`);
+    }
+  });
+
   it("lets Cloudflare cache a page while browsers check for the current one", async () => {
-    for (const path of ["/", "/blog/", "/rss.xml"]) {
+    for (const path of ["/", "/blog/super-hn-reader/", "/rss.xml"]) {
       const response = await get(path);
       expect(response.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
       expect(response.headers.get("cloudflare-cdn-cache-control")).toBe("max-age=3600");
@@ -41,16 +58,6 @@ describe("pages", () => {
     const response = await get("/", { headers: { "save-data": "on" } });
     expect(response.status).toBe(200);
     expect(response.headers.get("vary")).toBe("Save-Data");
-  });
-
-  it("lists the case studies", async () => {
-    const response = await get("/blog/");
-    expect(response.status).toBe(200);
-
-    const body = await response.text();
-    expect(body).toContain("<title>Case Studies | Trevor Opiyo LLC</title>");
-    expect(body).toContain('aria-current="page"');
-    for (const id of CASE_STUDIES) expect(body).toContain(`href="/blog/${id}/"`);
   });
 
   it("renders a case study from Markdown", async () => {
@@ -66,6 +73,14 @@ describe("pages", () => {
     expect(body).toContain('<time datetime="2026-11-16T00:00:00.000Z">Nov 16, 2026</time>');
   });
 
+  it("links a case study back to the section of the home page that lists it", async () => {
+    const role = await (await get("/blog/usbn-digital-platform/")).text();
+    expect(role).toContain('<a href="/#experience" class="text-link back-link">');
+
+    const project = await (await get("/blog/ambiance-football-explorer/")).text();
+    expect(project).toContain('<a href="/#projects" class="text-link back-link">');
+  });
+
   it("shows the updated date when a case study has one", async () => {
     const body = await (await get("/blog/athletiq-basketball-technology/")).text();
     expect(body).toMatch(/Updated\s+<time datetime="2026-11-16T00:00:00.000Z">/);
@@ -79,6 +94,13 @@ describe("routing", () => {
       expect(response.status).toBe(308);
       expect(response.headers.get("location")).toBe(`${ORIGIN}${path}/?ref=test`);
     }
+  });
+
+  it("sends the former case study index to the home page", async () => {
+    const response = await get("/blog/");
+    expect(response.status).toBe(308);
+    expect(response.headers.get("location")).toBe(`${ORIGIN}/`);
+    expect(response.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
   });
 
   it("answers unknown addresses with a 404 page", async () => {
@@ -112,7 +134,7 @@ describe("feeds", () => {
     expect(index).toContain(`<loc>${ORIGIN}/sitemap-0.xml</loc>`);
 
     const sitemap = await (await get("/sitemap-0.xml")).text();
-    const paths = ["/", "/blog/", ...CASE_STUDIES.map((id) => `/blog/${id}/`)];
+    const paths = ["/", ...CASE_STUDIES.map((id) => `/blog/${id}/`)];
     expect(sitemap.match(/<url>/g)).toHaveLength(paths.length);
     for (const path of paths) expect(sitemap).toContain(`<loc>${ORIGIN}${path}</loc>`);
   });

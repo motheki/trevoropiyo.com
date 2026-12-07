@@ -1,6 +1,7 @@
 import { page } from "../components/layout";
-import { projectCard, projectVisual } from "../components/project-card";
-import { type Post, postPath, posts } from "../content/posts";
+import { projectVisual } from "../components/project-card";
+import { isRoleCaseStudy } from "../content/experience";
+import { type Post, postPath } from "../content/posts";
 import { type Html, html, raw } from "../html";
 import { SITE_TITLE } from "../site";
 
@@ -16,39 +17,17 @@ function formattedDate(date: Date): Html {
   return html`<time datetime="${date.toISOString()}">${dateFormat.format(date)}</time>`;
 }
 
-export function blogIndexPage(): Html {
-  const content = html`
-    <div class="site-container section">
-      <div class="section-heading">
-        <p class="eyebrow">The Work, in Detail</p>
-        <h1>Selected Projects.</h1>
-        <p>
-          Product context, engineering decisions, and delivery across basketball technology,
-          football data, and the web.
-        </p>
-      </div>
-      <section class="project-grid" aria-label="Project case studies">
-        ${posts.map((post) => projectCard(post, "h2"))}
-      </section>
-    </div>
-  `;
-
-  return page({
-    path: "/blog/",
-    title: `Case Studies | ${SITE_TITLE}`,
-    description:
-      "Selected software projects by Trevor Opiyo: AthletIQ, USBN, Super HN, and Ambiance. Mobile engineering, web applications, and product delivery.",
-    content,
-  });
-}
-
 export function blogPostPage(post: Post): Html {
   const { title, description, pubDate, updatedDate, heroImage, project } = post;
+  // Back to the part of the home page that lists this case study.
+  const section = isRoleCaseStudy(post)
+    ? { href: "/#experience", name: "Experience" }
+    : { href: "/#projects", name: "Projects" };
 
   const content = html`
     <article class="site-container section case-study">
-      <a href="/blog/" class="text-link back-link">
-        <span aria-hidden="true">←</span> All Case Studies
+      <a href="${section.href}" class="text-link back-link">
+        <span aria-hidden="true">←</span> ${section.name}
       </a>
       <header class="article-header">
         <p class="eyebrow">${project?.category ?? "Case Study"}</p>

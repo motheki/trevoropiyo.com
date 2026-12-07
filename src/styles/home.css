@@ -114,24 +114,8 @@
 .panel-footer strong {
   font-size: 0.8rem;
 }
-.work-section {
-  background: #0a1322;
-  border-bottom: 1px solid var(--line);
-}
-.work-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-}
-.work-heading .section-heading {
-  max-width: 680px;
-  margin: 0;
-}
-.work-heading p:last-child {
-  margin-bottom: 0;
+.expertise-section {
+  border-block: 1px solid var(--line);
 }
 .capabilities-grid {
   display: grid;
@@ -161,7 +145,8 @@
   font-size: 0.75rem;
 }
 .experience-section {
-  border-block: 1px solid var(--line);
+  background: #0a1322;
+  border-bottom: 1px solid var(--line);
 }
 .experience-grid {
   display: grid;
@@ -184,9 +169,31 @@
   font-size: 1.15rem;
   letter-spacing: 0;
 }
-.experience-list article > p:last-child {
+.experience-list article > p:not(.eyebrow),
+.experience-list ul {
   margin: 0.75rem 0 0;
   color: var(--color-muted);
+}
+.experience-list ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.experience-list li + li {
+  margin-top: 0.4rem;
+}
+.experience-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.5rem;
+}
+/* Beside the timeline, the heading stays in view while the roles scroll past. */
+@media (min-width: 641px) {
+  .experience-grid .section-heading {
+    position: sticky;
+    top: 10rem;
+    align-self: start;
+  }
 }
 .contact-panel {
   display: flex;

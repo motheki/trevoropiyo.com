@@ -1,7 +1,8 @@
 import { page } from "../components/layout";
 import { orbitHero } from "../components/orbit-hero";
 import { projectCard } from "../components/project-card";
-import { posts } from "../content/posts";
+import { projects, roles } from "../content/experience";
+import { postPath, posts } from "../content/posts";
 import { type Html, html } from "../html";
 import { LINKEDIN_URL } from "../site";
 
@@ -53,7 +54,7 @@ export interface HomePageOptions {
 }
 
 export function homePage({ preloadScene }: HomePageOptions): Html {
-  const projects = posts.filter((post) => post.project);
+  const featured = posts.filter((post) => post.project);
 
   const content = html`
     <section class="hero" data-orbit-stage>
@@ -76,11 +77,13 @@ export function homePage({ preloadScene }: HomePageOptions): Html {
             people’s hands.
           </p>
           <div class="actions">
-            <a class="button" href="#work"> Explore My Work <span aria-hidden="true">↗</span> </a>
+            <a class="button" href="#experience">
+              Explore My Work <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <p class="hero-note">Mobile engineering. Web platforms. Delivery ownership.</p>
         </div>
-        ${orbitHero(projects)}
+        ${orbitHero(featured)}
       </div>
       <div class="site-container hero-layer">
         <aside class="delivery-panel" aria-labelledby="delivery-title">
@@ -113,30 +116,92 @@ export function homePage({ preloadScene }: HomePageOptions): Html {
       </div>
     </section>
 
-    <section id="work" class="section work-section" aria-labelledby="work-title">
-      <div class="site-container">
-        <div class="work-heading">
-          <div class="section-heading">
-            <p class="eyebrow">Selected Work</p>
-            <h2 id="work-title">
-              Different Products.
-              <br />
-              The Same Delivery Mindset.
-            </h2>
+    <section id="experience" class="section experience-section" aria-labelledby="experience-title">
+      <div class="site-container experience-grid">
+        <div class="section-heading">
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-title">A Developer Who Sees the Whole Project.</h2>
+          <p>
+            From hands-on systems support to shipping software, my work connects technical decisions
+            with the people and processes behind them.
+          </p>
+        </div>
+        <div class="experience-list">
+          ${roles.map(
+            ({ title, company, period, summary, highlights, caseStudy }) => html`
+              <article>
+                <p class="eyebrow">${period}</p>
+                <h3>${title} · ${company}</h3>
+                <p>${summary}</p>
+                ${
+                  highlights &&
+                  html`
+                    <ul>
+                      ${highlights.map((highlight) => html`<li>${highlight}</li>`)}
+                    </ul>
+                  `
+                }
+                ${
+                  caseStudy &&
+                  html`
+                    <div class="experience-links">
+                      <a
+                        href="${postPath(caseStudy)}"
+                        class="text-link"
+                        aria-label="Read ${company} case study"
+                      >
+                        Read Case Study <span aria-hidden="true">↗</span>
+                      </a>
+                      ${
+                        caseStudy.project?.website &&
+                        html`
+                          <a
+                            href="${caseStudy.project.website}"
+                            class="text-link secondary-link"
+                            aria-label="Visit ${company}"
+                          >
+                            Live Site <span aria-hidden="true">↗</span>
+                          </a>
+                        `
+                      }
+                    </div>
+                  `
+                }
+              </article>
+            `,
+          )}
+          <article>
+            <p class="eyebrow">Foundation</p>
+            <h3>Computer Science &amp; Systems</h3>
             <p>
-              Basketball platforms, football data, and a better reading experience. A selection of
-              the products I’ve worked on.
+              B.S. in Computer Science with a Mathematics minor from Texas Tech University. A
+              systems programming background grounded in IT operations, automation, endpoint
+              management, and production support.
             </p>
-          </div>
-          <a class="text-link" href="/blog/">
-            All Case Studies <span aria-hidden="true">↗</span>
-          </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="site-container">
+        <div class="section-heading">
+          <p class="eyebrow">Projects</p>
+          <h2 id="projects-title">
+            Independent Projects.
+            <br />
+            The Same Delivery Mindset.
+          </h2>
+          <p>
+            Football data and a better reading experience. Web applications I’ve built and deployed
+            independently.
+          </p>
         </div>
         <div class="project-grid">${projects.map((post) => projectCard(post))}</div>
       </div>
     </section>
 
-    <section id="services" class="section" aria-labelledby="services-title">
+    <section id="services" class="section expertise-section" aria-labelledby="services-title">
       <div class="site-container">
         <div class="section-heading">
           <p class="eyebrow">Expertise</p>
@@ -161,47 +226,6 @@ export function homePage({ preloadScene }: HomePageOptions): Html {
               </article>
             `,
           )}
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="section experience-section" aria-labelledby="experience-title">
-      <div class="site-container experience-grid">
-        <div class="section-heading">
-          <p class="eyebrow">Experience</p>
-          <h2 id="experience-title">A Developer Who Sees the Whole Project.</h2>
-          <p>
-            From hands-on systems support to shipping software, my work connects technical decisions
-            with the people and processes behind them.
-          </p>
-        </div>
-        <div class="experience-list">
-          <article>
-            <p class="eyebrow">Current</p>
-            <h3>Senior Software Developer · AthletIQ</h3>
-            <p>
-              Mobile product engineering for basketball training, player development, and
-              performance feedback.
-            </p>
-          </article>
-          <article>
-            <p class="eyebrow">Delivery &amp; Leadership</p>
-            <h3>From Agreement to Release</h3>
-            <p>
-              Applications delivered to the App Store and the web, experience negotiating software
-              contracts, and project management through team coordination, Linear, and software
-              timelines.
-            </p>
-          </article>
-          <article>
-            <p class="eyebrow">Foundation</p>
-            <h3>Computer Science &amp; Systems</h3>
-            <p>
-              B.S. in Computer Science with a Mathematics minor from Texas Tech University. A
-              systems programming background grounded in IT operations, automation, endpoint
-              management, and production support.
-            </p>
-          </article>
         </div>
       </div>
     </section>
