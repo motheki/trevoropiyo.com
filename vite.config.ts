@@ -4,6 +4,7 @@ import { site } from "./build/site.ts";
 
 export default defineConfig({
   plugins: [site(), cloudflare()],
+  resolve: { tsconfigPaths: true },
   lint: {
     options: { typeAware: true, typeCheck: true },
   },
