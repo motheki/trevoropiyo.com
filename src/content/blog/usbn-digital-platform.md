@@ -1,7 +1,7 @@
 ---
 title: "USBN Digital Platform"
 description: "How Trevor Opiyo LLC supports the United States Basketball Network as Official Technology Developer."
-pubDate: "May 27 2026"
+pubDate: "2026-05-27"
 heroImage: "../../images/usbn-logo.webp"
 project:
   name: "United States Basketball Network"

@@ -43,7 +43,7 @@ import {
   tileSize,
   type OrbitSpec,
   type TileSize,
-} from "./layout";
+} from "../../shared/orbit-layout";
 import {
   FinishShader,
   backdropFragment,

@@ -1,34 +1,45 @@
 {
   "name": "trevorsblog",
-  "version": "0.0.2",
+  "version": "0.1.0",
+  "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bunx cf@latest dev",
-    "build": "bunx cf@latest build",
-    "deploy": "bunx cf@latest deploy ./dist",
-    "deploy:dry": "bunx cf@latest deploy ./dist --dry-run",
-    "format": "bun fmt",
-    "format:check": "bun fmt --check",
-    "types": "bunx cf@latest workers types"
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "deploy:dry": "cf deploy --dry-run",
+    "check": "cf workers types && vp check",
+    "format": "vp fmt",
+    "test": "vp test",
+    "typecheck": "cf workers types && vp check --no-fmt --no-lint"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@astrojs/cloudflare": "^14.4.10",
-    "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.7",
-    "@tailwindcss/vite": "^4.3.5",
-    "astro": "7.4.14",
-    "markdown-it": "^15.0.3",
-    "sanitize-html": "^2.18.2",
-    "tailwindcss": "^4.3.5",
-    "three": "^0.187.0",
-    "typescript": "^7.0.2",
-    "wrangler": "^4.171.0"
+    "@fontsource/quantico": "^5.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "@astrojs/compiler-rs": "0.5.3",
-    "@astrojs/mdx": "8.1.6",
+    "@cloudflare/vite-plugin": "^2.0.0-rc.0",
+    "@cloudflare/vitest-plugin": "^1.8.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.0.0",
     "@types/three": "^0.187.0",
-    "cf": "^1.0.0-rc.7"
+    "cf": "^1.0.0-rc.7",
+    "markdown-it": "^15.0.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
+    "vite-imagetools": "^12.0.2",
+    "vite-plus": "1.4.0",
+    "vitest": "5.0.5",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
+    "vitest": "5.0.5"
+  },
+  "engines": {
+    "node": "^22.23.0 || ^24.22.0 || ^26.12.0"
   }
 }
