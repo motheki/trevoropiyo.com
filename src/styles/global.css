@@ -1,4 +1,12 @@
 @import "tailwindcss";
+@import "@fontsource/quantico/400.css";
+@import "@fontsource/quantico/700.css";
+@import "./header.css";
+@import "./footer.css";
+@import "./project.css";
+@import "./orbit.css";
+@import "./home.css";
+@import "./case-study.css";
 
 @theme {
   --color-base: #080f1c;
@@ -16,6 +24,11 @@
   --line: #26364e;
   --page-width: 1160px;
   color-scheme: dark;
+}
+
+/* Cross-fade between pages, where the browser supports it. */
+@view-transition {
+  navigation: auto;
 }
 
 @layer base {

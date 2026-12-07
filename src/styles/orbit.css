@@ -1,0 +1,142 @@
+.orbit {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.orbit-slot {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+
+/* Static composition: shown until the scene's first frame, and kept when WebGL is unavailable. */
+.orbit-static {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  transition:
+    opacity 450ms ease,
+    visibility 0s linear 450ms;
+}
+.orbit[data-state="live"] .orbit-static {
+  visibility: hidden;
+  opacity: 0;
+}
+.orbit-static svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.orbit-static path {
+  fill: none;
+  stroke: var(--color-pine);
+  stroke-opacity: 0.22;
+  stroke-width: 0.3;
+}
+.orbit-center,
+.orbit-item {
+  position: absolute;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+.orbit-center {
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  border: 1px solid #35506d;
+  border-radius: 17%;
+  box-shadow: 0 0 5rem rgba(105, 202, 255, 0.22);
+}
+.orbit-item {
+  max-width: none;
+  border: 1px solid #35506d;
+  border-radius: 20% / 20%;
+  object-fit: contain;
+}
+.orbit-item.letterboxed {
+  padding: 0 1.6%;
+  border-radius: 0.6rem;
+}
+
+.orbit-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(105, 202, 255, 0.45);
+  border-radius: 4px;
+  background: rgba(8, 15, 28, 0.92);
+  color: var(--color-body);
+  font-family: var(--font-quantico);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.orbit-tip[data-visible] {
+  opacity: 1;
+}
+
+.orbit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.orbit-legend a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-family: var(--font-quantico);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.orbit-legend span {
+  color: var(--color-pine);
+}
+.orbit-legend a:hover,
+.orbit-legend a:focus-visible,
+.orbit-legend a[data-active] {
+  color: var(--color-body);
+  text-decoration: underline;
+  text-decoration-color: var(--color-pine);
+}
+
+/* Created by the script, behind the hero content. */
+.orbit-canvas {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.orbit-canvas[data-live] {
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .orbit-slot {
+    max-width: 460px;
+    aspect-ratio: 5 / 6;
+  }
+}

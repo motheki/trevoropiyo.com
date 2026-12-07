@@ -1,4 +1,3 @@
-import { navigate } from "astro:transitions/client";
 import type { OrbitScene } from "./scene";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -21,8 +20,7 @@ function nearViewport(element: Element, signal: AbortSignal) {
 
 /**
  * Upgrades the static logo composition inside <orbit-hero> to the WebGL scene.
- * A custom element starts and stops with its place in the document, which is
- * what keeps it correct across Astro's client-side page transitions.
+ * A custom element starts and stops with its place in the document.
  */
 class OrbitHeroElement extends HTMLElement {
   #teardown: AbortController | null = null;
@@ -116,7 +114,7 @@ class OrbitHeroElement extends HTMLElement {
       },
       onSelect: (id) => {
         const link = links.find((candidate) => candidate.dataset.orbitLink === id);
-        if (link) void navigate(link.href);
+        if (link) location.assign(link.href);
       },
       onTrack: (clientX, clientY) => {
         if (!tip) return;

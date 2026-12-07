@@ -1,7 +1,7 @@
 ---
 title: "AthletIQ Basketball Technology"
 description: "Senior software development for a basketball training app, connecting structured practice, player progress, and performance feedback."
-pubDate: "May 27 2026"
+pubDate: "2026-05-27"
 updatedDate: "2026-11-16"
 heroImage: "../../images/athletiq-logo.png"
 project:

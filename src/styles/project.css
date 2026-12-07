@@ -1,0 +1,89 @@
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.project-card:focus-within {
+  border-color: var(--color-pine);
+}
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.project-card .eyebrow {
+  margin-bottom: 0.65rem;
+  font-size: 0.65rem;
+}
+.project-card h2,
+.project-card h3 {
+  font-size: 1.65rem;
+}
+.project-card h2 a,
+.project-card h3 a {
+  color: var(--color-body);
+  text-decoration: none;
+}
+.project-card h2 a:hover,
+.project-card h3 a:hover {
+  color: var(--color-pine);
+}
+.project-role {
+  margin: 0.6rem 0 1rem;
+  color: var(--color-body);
+  font-size: 0.8rem;
+}
+.project-description {
+  margin-bottom: 1.5rem;
+  color: var(--color-muted);
+}
+.project-card .tags {
+  margin-top: auto;
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.secondary-link {
+  color: var(--color-muted);
+}
+.secondary-link:hover {
+  color: var(--color-body);
+}
+
+.project-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+  padding: 2rem;
+}
+.project-visual.light {
+  background: #fff;
+  color: #111;
+}
+.project-visual.dark {
+  background: #000;
+  color: #fff;
+}
+.project-logo {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 300px);
+  max-height: 120px;
+  object-fit: contain;
+}
+.project-visual span {
+  font-family: var(--font-quantico);
+  font-size: 2rem;
+}
