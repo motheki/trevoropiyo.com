@@ -5,6 +5,7 @@ pubDate: "May 27 2026"
 heroImage: "../../images/usbn-logo.webp"
 project:
   name: "United States Basketball Network"
+  shortName: "USBN"
   role: "Official Technology Developer"
   category: "Sports · Digital Platform"
   order: 2

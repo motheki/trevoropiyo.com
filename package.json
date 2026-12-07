@@ -20,12 +20,14 @@
     "markdown-it": "^15.0.3",
     "sanitize-html": "^2.18.2",
     "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
     "typescript": "^7.0.2",
     "wrangler": "^4.163.0"
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "0.5.3",
     "@astrojs/mdx": "8.1.6",
+    "@types/three": "^0.187.0",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
     "oxlint-tsgolint": "^7.0.2007"
