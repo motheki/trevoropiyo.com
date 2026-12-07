@@ -8,6 +8,7 @@ export default defineConfig({
     compatibilityFlags: ["global_fetch_strictly_public"],
     entrypoint,
     workersDev: true,
+    domains: ["trevoropiyo.com", "www.trevoropiyo.com"],
     cache: {
       enabled: true,
     },
