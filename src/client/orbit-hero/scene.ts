@@ -37,6 +37,7 @@ import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import {
   ELEVATION,
+  ORBIT_SPEED,
   SLAB_SIZE,
   fitSystem,
   orbitSpecs,
@@ -105,7 +106,6 @@ interface Satellite {
   /** Uniforms shared with this satellite's face and ring materials. */
   glow: { value: number };
   head: { value: number };
-  angle: number;
   highlight: number;
   pull: Vector3;
 }
@@ -405,7 +405,6 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
       mesh,
       glow,
       head,
-      angle: spec.phase,
       highlight: 0,
       pull: new Vector3(),
     };
@@ -494,6 +493,8 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
   let externalHighlight: string | null = null;
   let highlighted: string | null = null;
   let timeScale = 1;
+  /** How far the whole system has turned. Every satellite adds this to its own starting angle. */
+  let orbit = 0;
   let spin = 0;
   let spinVelocity = 0;
   let pulse = 0;
@@ -638,20 +639,23 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
     halo.scale.setScalar(systemScale * 6.4 * (1 + (haloDepth * systemScale) / CAMERA_DISTANCE));
     haloIntensity.value = burst * (0.8 + 0.08 * Math.sin(t * 0.9) + 0.5 * pulse);
 
+    // The satellites turn together: one shared angle keeps them evenly spaced, so they never meet.
+    if (!reduced) {
+      orbit += delta * (ORBIT_SPEED * timeScale * (1 + scrollBoost) + 0.12 * spinVelocity);
+      orbit %= Math.PI * 2;
+    }
     system.scale.setScalar(systemScale);
     for (const satellite of satellites) {
       const { spec } = satellite;
-      if (!reduced) {
-        satellite.angle +=
-          delta * (spec.speed * timeScale * (1 + scrollBoost) + 0.12 * spinVelocity);
-      }
+      const angle = spec.phase + orbit;
       // The satellites fly out from behind the logo as the scene reveals.
       satellite.pivot.scale.setScalar(0.3 + 0.7 * burst);
       satellite.anchor.position.set(
-        Math.cos(satellite.angle) * spec.radius,
+        Math.cos(angle) * spec.radius,
         0,
-        Math.sin(satellite.angle) * spec.radius,
+        Math.sin(angle) * spec.radius,
       );
+      satellite.head.value = angle;
     }
     system.updateMatrixWorld(true);
 
@@ -689,7 +693,6 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
       satellite.body.scale.setScalar(systemScale * burst * (1 + 0.18 * satellite.highlight));
 
       satellite.glow.value = satellite.highlight;
-      satellite.head.value = satellite.angle;
 
       if (isHighlighted) {
         const depthScale = CAMERA_DISTANCE / (CAMERA_DISTANCE - satellite.body.position.z);
