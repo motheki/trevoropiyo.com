@@ -19,6 +19,5 @@ export default defineConfig({
         headSamplingRate: 0.01,
       },
     },
-    domains : ["trevoropiyo.com"],
   },
 });
