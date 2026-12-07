@@ -94,7 +94,7 @@ class OrbitHeroElement extends HTMLElement {
     place();
 
     const motion = window.matchMedia(REDUCED_MOTION);
-    const scene = createOrbitScene({
+    const scene = await createOrbitScene({
       host,
       slot,
       events: stage,
@@ -127,6 +127,10 @@ class OrbitHeroElement extends HTMLElement {
         this.dataset.state = "live";
       },
     });
+    if (signal.aborted) {
+      scene.dispose();
+      return;
+    }
     this.#scene = scene;
 
     // The legend doubles as keyboard access: focusing a project highlights its satellite.

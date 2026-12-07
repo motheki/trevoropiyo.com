@@ -8,6 +8,7 @@ import {
   ExtrudeGeometry,
   Group,
   HalfFloatType,
+  type Material,
   MathUtils,
   Mesh,
   MeshStandardMaterial,
@@ -119,6 +120,9 @@ const INTERACTIVE = "a, button, input, select, textarea, label, summary";
 
 const damp = (rate: number, delta: number) => 1 - Math.exp(-rate * delta);
 
+/** Hands the main thread back to the page, so a long setup does not hold up scrolling or taps. */
+const breathe = () => new Promise<void>((resolve) => setTimeout(resolve));
+
 function slabGeometry(width: number, height: number, radius: number, depth: number, bevel: number) {
   const x = -width / 2;
   const y = -height / 2;
@@ -155,7 +159,7 @@ function logoTexture(image: HTMLImageElement, anisotropy: number) {
   return texture;
 }
 
-export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
+export async function createOrbitScene(options: OrbitSceneOptions): Promise<OrbitScene> {
   const { host, slot, events } = options;
 
   const canvas = document.createElement("canvas");
@@ -185,6 +189,8 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
   pmrem.dispose();
   scene.environment = environment.texture;
   scene.environmentIntensity = 0.7;
+  // Building the environment is the slowest step of the setup; pause before the rest.
+  await breathe();
 
   const keyLight = new DirectionalLight(0xffffff, 2.2);
   keyLight.position.set(-3.5, 5, 6);
@@ -482,6 +488,7 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
     euler: new Euler(),
   };
   let disposed = false;
+  let compiled = false;
   let active = true;
   let reduced = options.reducedMotion;
   let ready = false;
@@ -521,6 +528,8 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
     renderer.setSize(width, height, false);
     composer.setPixelRatio(ratio);
     composer.setSize(width, height);
+    // Bloom is blurred light, so it gains nothing from a dense screen's extra pixels.
+    bloomPass.setSize(width * Math.min(ratio, 1), height * Math.min(ratio, 1));
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
 
@@ -761,7 +770,7 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
 
   /** With reduced motion nothing animates, so frames are drawn only when something changed. */
   function invalidate() {
-    if (!reduced || !active || disposed || pendingFrame !== 0) return;
+    if (!reduced || !active || !compiled || disposed || pendingFrame !== 0) return;
     pendingFrame = requestAnimationFrame(() => {
       pendingFrame = 0;
       if (disposed) return;
@@ -771,8 +780,37 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
   }
 
   function updateLoop() {
-    renderer.setAnimationLoop(active && !reduced && !disposed ? frame : null);
+    renderer.setAnimationLoop(active && compiled && !reduced && !disposed ? frame : null);
     invalidate();
+  }
+
+  /**
+   * Compiles the scene's shaders before the first frame needs them. Where the
+   * browser can compile in the background, the page stays responsive meanwhile.
+   */
+  async function start() {
+    // The passes draw their materials on a quad without normals, and a program
+    // is specific to the attributes it is given, so compile them on the same.
+    const geometry = new PlaneGeometry(2, 2).deleteAttribute("normal");
+    const quad = (material: Material) => new Mesh(geometry, material);
+    const bloom = new Scene().add(
+      quad(bloomPass.materialHighPassFilter),
+      ...bloomPass.separableBlurMaterials.map(quad),
+      quad(bloomPass.compositeMaterial),
+      quad(bloomPass.blendMaterial),
+    );
+    const finish = new Scene().add(quad(finishPass.material));
+
+    // A program is built for what it draws into: the scene and the bloom draw
+    // into the composer's HDR buffers, the finish pass onto the canvas.
+    renderer.setRenderTarget(composer.readBuffer);
+    const ready = [renderer.compileAsync(scene, camera), renderer.compileAsync(bloom, camera)];
+    renderer.setRenderTarget(null);
+    ready.push(renderer.compileAsync(finish, camera));
+    await Promise.all(ready);
+    if (disposed) return;
+    compiled = true;
+    updateLoop();
   }
 
   const onPointerMove = (event: PointerEvent) => {
@@ -807,7 +845,8 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
     event.preventDefault();
     renderer.setAnimationLoop(null);
   };
-  const onContextRestored = () => updateLoop();
+  // A context lost while compiling takes the programs with it, so compile again.
+  const onContextRestored = () => (compiled ? updateLoop() : void start());
 
   events.addEventListener("pointermove", onPointerMove, { passive: true });
   events.addEventListener("pointerleave", onPointerLeave);
@@ -822,7 +861,7 @@ export function createOrbitScene(options: OrbitSceneOptions): OrbitScene {
   resizeObserver.observe(slot);
 
   layout();
-  updateLoop();
+  void start();
 
   return {
     setHighlight(id) {

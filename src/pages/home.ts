@@ -47,7 +47,12 @@ const deliverySteps = [
   },
 ];
 
-export function homePage(): Html {
+export interface HomePageOptions {
+  /** Fetch the hero scene's code with the page. Off for visitors who are saving data. */
+  preloadScene: boolean;
+}
+
+export function homePage({ preloadScene }: HomePageOptions): Html {
   const projects = posts.filter((post) => post.project);
 
   const content = html`
@@ -224,5 +229,5 @@ export function homePage(): Html {
     </section>
   `;
 
-  return page({ path: "/", interactive: true, content });
+  return page({ path: "/", interactive: true, preload: preloadScene, content });
 }

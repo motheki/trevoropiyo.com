@@ -29,6 +29,20 @@ describe("pages", () => {
     expect(positions).toEqual(positions.toSorted((a, b) => a - b));
   });
 
+  it("lets Cloudflare cache a page while browsers check for the current one", async () => {
+    for (const path of ["/", "/blog/", "/rss.xml"]) {
+      const response = await get(path);
+      expect(response.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
+      expect(response.headers.get("cloudflare-cdn-cache-control")).toBe("max-age=3600");
+    }
+  });
+
+  it("keeps the home page for visitors saving data apart in caches", async () => {
+    const response = await get("/", { headers: { "save-data": "on" } });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("vary")).toBe("Save-Data");
+  });
+
   it("lists the case studies", async () => {
     const response = await get("/blog/");
     expect(response.status).toBe(200);

@@ -1,4 +1,4 @@
-import { devClient, script, styles } from "virtual:client-assets";
+import { devClient, lazyScripts, script, styles } from "virtual:client-assets";
 import { type Html, html, raw } from "../html";
 import brandLogo from "../images/trevor-opiyo-llc-logo.webp?preset=brand";
 import siteLogo from "../images/trevor-opiyo-llc-logo.webp";
@@ -13,6 +13,11 @@ export interface PageOptions {
   image?: string;
   /** Load the client script; set when the page uses an interactive element. */
   interactive?: boolean;
+  /**
+   * Start fetching the code the client script imports on demand alongside the
+   * page, instead of once the script asks for it. Set when the page is sure to need it.
+   */
+  preload?: boolean;
   content: Html;
 }
 
@@ -78,6 +83,7 @@ export function page({
   description = SITE_DESCRIPTION,
   image = siteLogo,
   interactive = false,
+  preload = false,
   content,
 }: PageOptions): Html {
   const canonicalUrl = absoluteUrl(path);
@@ -113,6 +119,14 @@ export function page({
         <meta name="twitter:image" content="${socialImage}" />
         ${devClient && html`<script type="module" src="${devClient}"></script>`}
         ${interactive && html`<script type="module" src="${script}"></script>`}
+        ${
+          interactive &&
+          preload &&
+          lazyScripts.map(
+            // Low priority: the page's own styles, fonts and images come first.
+            (href) => html`<link rel="modulepreload" href="${href}" fetchpriority="low" />`,
+          )
+        }
         <script type="speculationrules">
           ${raw(SPECULATION_RULES)}
         </script>

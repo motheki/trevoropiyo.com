@@ -63,13 +63,36 @@ export function clientAssets({ styles, script }: ClientAssetsOptions): Plugin {
         if (!chunk) throw new Error(`"${source}" is missing from the client build.`);
         return chunk.file;
       };
+      /** The chunks a source imports on demand, each with the chunks it needs to run. */
+      const lazy = (source: string) => {
+        const files = new Set<string>();
+        const add = (key: string) => {
+          const chunk = manifest?.[key];
+          if (!chunk || key === source || files.has(chunk.file)) return;
+          files.add(chunk.file);
+          chunk.imports?.forEach(add);
+        };
+        manifest?.[source]?.dynamicImports?.forEach(add);
+        return [...files];
+      };
+      const url = (file: string) => base + file;
       const urls =
         command === "build"
-          ? { styles: built(styles), script: built(script), devClient: null }
-          : { styles, script, devClient: "@vite/client" };
+          ? {
+              styles: url(built(styles)),
+              script: url(built(script)),
+              lazyScripts: lazy(script).map(url),
+              devClient: null,
+            }
+          : {
+              styles: url(styles),
+              script: url(script),
+              lazyScripts: [],
+              devClient: url("@vite/client"),
+            };
 
       return Object.entries(urls)
-        .map(([name, file]) => `export const ${name} = ${JSON.stringify(file && base + file)};`)
+        .map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`)
         .join("\n");
     },
   };
