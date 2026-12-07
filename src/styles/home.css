@@ -222,11 +222,22 @@
   .hero-grid {
     grid-template-columns: 1fr;
   }
+  /* Stacked above the orbit, the copy is centered on the same line. */
+  .hero-copy {
+    text-align: center;
+  }
+  .hero-intro {
+    margin-inline: auto;
+  }
+  .hero-copy .actions {
+    justify-content: center;
+  }
   .desktop-break {
     display: none;
   }
   .delivery-panel {
     max-width: 620px;
+    margin-inline: auto;
   }
   .delivery-panel ol {
     grid-template-columns: 1fr;

@@ -47,13 +47,18 @@ const deliverySteps = [
   },
 ];
 
-export function homePage(): Html {
+export interface HomePageOptions {
+  /** Fetch the hero scene's code with the page. Off for visitors who are saving data. */
+  preloadScene: boolean;
+}
+
+export function homePage({ preloadScene }: HomePageOptions): Html {
   const projects = posts.filter((post) => post.project);
 
   const content = html`
     <section class="hero" data-orbit-stage>
       <div class="site-container hero-layer hero-grid">
-        <div>
+        <div class="hero-copy">
           <p class="eyebrow">Trevor Opiyo · Software &amp; Product Delivery</p>
           <h1>
             From first scope
@@ -224,5 +229,5 @@ export function homePage(): Html {
     </section>
   `;
 
-  return page({ path: "/", interactive: true, content });
+  return page({ path: "/", interactive: true, preload: preloadScene, content });
 }

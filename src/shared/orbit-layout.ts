@@ -7,9 +7,14 @@ export const TILE_SIZE = 0.74;
 /** How far above the orbital plane the viewer sits, in radians. */
 export const ELEVATION = 0.44;
 
+/**
+ * How fast every tile circles the logo, in radians per second. The tiles share
+ * one speed and keep their even spacing, so no tile ever catches up with another.
+ */
+export const ORBIT_SPEED = 0.3;
+
 const INNER_RADIUS = 1.72;
 const RING_SPACING = 0.4;
-const INNER_SPEED = 0.46;
 const START_ANGLE = 0.35;
 const INCLINATIONS = [0.1, -0.07, 0.05, -0.09];
 
@@ -20,8 +25,6 @@ export interface TileSize {
 
 export interface OrbitSpec {
   radius: number;
-  /** Angular speed in radians per second. */
-  speed: number;
   /** Starting angle, also the angle shown when motion is reduced. */
   phase: number;
   inclination: number;
@@ -58,9 +61,8 @@ export function orbitSpecs(tiles: TileSize[]): OrbitSpec[] {
     const node = ring * 1.9;
     specs[tileIndex] = {
       radius,
-      speed: INNER_SPEED * (INNER_RADIUS / radius) ** 1.5,
-      // Start evenly spread around the logo. Turning a ring by its node shifts
-      // where an angle lands, so add the node back.
+      // Spread the tiles evenly around the logo. Turning a ring by its node
+      // shifts where an angle lands, so add the node back.
       phase: START_ANGLE + (ring / tiles.length) * Math.PI * 2 + node,
       inclination: INCLINATIONS[ring % INCLINATIONS.length] ?? 0,
       node,

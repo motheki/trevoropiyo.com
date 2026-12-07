@@ -217,7 +217,8 @@ export const FinishShader = {
   uniforms: {
     tDiffuse: { value: null },
     uTime: { value: 0 },
-    uFade: { value: 0.14 },
+    // How far the fade reaches in from the left, bottom, right and top edges.
+    uFade: { value: [0.14, 0.14, 0.14, 0.14] },
   },
   vertexShader: glsl`
     varying vec2 vUv;
@@ -230,7 +231,7 @@ export const FinishShader = {
   fragmentShader: glsl`
     uniform sampler2D tDiffuse;
     uniform float uTime;
-    uniform float uFade;
+    uniform vec4 uFade;
 
     varying vec2 vUv;
 
@@ -245,7 +246,7 @@ export const FinishShader = {
       vec3 color = min(sRGBTransferOETF(vec4(sceneColor, 1.0)).rgb, 1.0);
       color += (hash(gl_FragCoord.xy + fract(uTime) * 71.0) - 0.5) * (2.0 / 255.0);
 
-      vec2 fade = smoothstep(0.0, uFade, vUv) * smoothstep(0.0, uFade, 1.0 - vUv);
+      vec2 fade = smoothstep(vec2(0.0), uFade.xy, vUv) * smoothstep(vec2(0.0), uFade.zw, 1.0 - vUv);
       float alpha = fade.x * fade.y;
       gl_FragColor = vec4(color * alpha, alpha);
     }

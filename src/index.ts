@@ -10,17 +10,37 @@ const XML = "application/xml; charset=utf-8";
 
 // Pages link to fingerprinted assets, so browsers must always check for the current page.
 const CACHE_CONTROL = "public, max-age=0, must-revalidate";
+// Cloudflare's cache can answer for the Worker in the meantime. It keeps each
+// deployed version's responses apart, so a deploy is never held back by an old page.
+const EDGE_CACHE_CONTROL = "max-age=3600";
 
-function respond(body: Html | string, contentType: string, status = 200): Response {
+function respond(
+  body: Html | string,
+  contentType: string,
+  status = 200,
+  headers: Record<string, string> = {},
+): Response {
   return new Response(String(body), {
     status,
-    headers: { "content-type": contentType, "cache-control": CACHE_CONTROL },
+    headers: {
+      "content-type": contentType,
+      "cache-control": CACHE_CONTROL,
+      "cloudflare-cdn-cache-control": EDGE_CACHE_CONTROL,
+      ...headers,
+    },
   });
 }
 
+function home(request: Request): Response {
+  // The hero keeps its static logos for visitors who are saving data, so the
+  // page leaves the scene's code out for them. Caches must keep the two apart.
+  const savingData = request.headers.get("save-data")?.toLowerCase() === "on";
+  return respond(homePage({ preloadScene: !savingData }), HTML, 200, { vary: "Save-Data" });
+}
+
 /** Every address the Worker answers. Static files are served before the Worker is reached. */
-const routes = new Map<string, () => Response>([
-  ["/", () => respond(homePage(), HTML)],
+const routes = new Map<string, (request: Request) => Response>([
+  ["/", home],
   ["/blog/", () => respond(blogIndexPage(), HTML)],
   ...posts.map((post) => [`/blog/${post.id}/`, () => respond(blogPostPage(post), HTML)] as const),
   ["/rss.xml", () => respond(rssFeed(), XML)],
@@ -36,7 +56,7 @@ export default {
 
     const url = new URL(request.url);
     const route = routes.get(url.pathname);
-    if (route) return route();
+    if (route) return route(request);
 
     // Pages live at addresses with a trailing slash.
     if (routes.has(`${url.pathname}/`)) {

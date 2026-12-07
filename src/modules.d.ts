@@ -27,6 +27,8 @@ declare module "virtual:client-assets" {
   export const styles: string;
   /** The module that defines the page's interactive elements. */
   export const script: string;
+  /** The chunks that module imports on demand, such as the hero scene. Empty while developing. */
+  export const lazyScripts: string[];
   /** Vite's development client, which applies style changes without a reload. */
   export const devClient: string | null;
 }
