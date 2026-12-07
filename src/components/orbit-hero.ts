@@ -104,7 +104,7 @@ export function orbitHero(projects: Post[]): Html {
         </div>
       </div>
       <p class="orbit-tip" data-orbit-tip aria-hidden="true"></p>
-      <ul class="orbit-legend" aria-label="Projects in orbit">
+      <ul class="orbit-legend" aria-label="Work in orbit">
         ${items.map(
           (item, index) => html`
             <li>

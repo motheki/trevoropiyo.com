@@ -27,18 +27,17 @@ export function projectVisual(
   `;
 }
 
-export function projectCard(post: Post, headingLevel: "h2" | "h3" = "h3"): Html {
+export function projectCard(post: Post): Html {
   const { project, title, description, heroImage } = post;
   const name = project?.name ?? title;
   const href = postPath(post);
-  const heading = html`<a href="${href}">${name}</a>`;
 
   return html`
     <article class="project-card">
       ${projectVisual(name, heroImage?.card, project?.theme)}
       <div class="project-body">
         <p class="eyebrow">${project?.category ?? "Case Study"}</p>
-        ${headingLevel === "h2" ? html`<h2>${heading}</h2>` : html`<h3>${heading}</h3>`}
+        <h3><a href="${href}">${name}</a></h3>
         ${project && html`<p class="project-role">${project.role}</p>`}
         <p class="project-description">${description}</p>
         ${

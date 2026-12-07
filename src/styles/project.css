@@ -20,16 +20,13 @@
   margin-bottom: 0.65rem;
   font-size: 0.65rem;
 }
-.project-card h2,
 .project-card h3 {
   font-size: 1.65rem;
 }
-.project-card h2 a,
 .project-card h3 a {
   color: var(--color-body);
   text-decoration: none;
 }
-.project-card h2 a:hover,
 .project-card h3 a:hover {
   color: var(--color-pine);
 }

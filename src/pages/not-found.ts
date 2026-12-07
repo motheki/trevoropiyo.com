@@ -12,7 +12,7 @@ export function notFoundPage(path: string): Html {
       </div>
       <div class="actions">
         <a class="button" href="/">Back to Home</a>
-        <a class="button button-secondary" href="/blog/">Case Studies</a>
+        <a class="button button-secondary" href="/#projects">Projects</a>
       </div>
     </div>
   `;

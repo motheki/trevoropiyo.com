@@ -5,7 +5,7 @@ import siteLogo from "../images/trevor-opiyo-llc-logo.webp";
 import { GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE, absoluteUrl } from "../site";
 
 export interface PageOptions {
-  /** The page's path on the site, such as `/blog/`. */
+  /** The page's path on the site, such as `/blog/super-hn-reader/`. */
   path: string;
   title?: string;
   description?: string;
@@ -26,13 +26,11 @@ const SPECULATION_RULES = JSON.stringify({
   prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
 });
 
-function navLink(href: string, label: string, isCurrent = false): Html {
-  return html`<a href="${href}" class="nav-link" ${isCurrent ? raw('aria-current="page"') : ""}
-    >${label}</a
-  >`;
+function navLink(href: string, label: string): Html {
+  return html`<a href="${href}" class="nav-link">${label}</a>`;
 }
 
-function header(path: string): Html {
+function header(): Html {
   return html`
     <header class="site-header">
       <nav class="site-container navigation" aria-label="Main navigation">
@@ -48,9 +46,8 @@ function header(path: string): Html {
           <span> Trevor Opiyo<span class="brand-caption">Software Developer</span> </span>
         </a>
         <div class="nav-links">
-          ${navLink("/#work", "Work")} ${navLink("/#services", "Expertise")}
-          ${navLink("/#experience", "Experience")}
-          ${navLink("/blog/", "Case Studies", path.startsWith("/blog"))}
+          ${navLink("/#experience", "Experience")} ${navLink("/#projects", "Projects")}
+          ${navLink("/#services", "Expertise")}
         </div>
       </nav>
     </header>
@@ -133,7 +130,7 @@ export function page({
       </head>
       <body>
         <a class="skip-link" href="#main-content"> Skip to content </a>
-        ${header(path)}
+        ${header()}
         <main id="main-content" tabindex="-1">${content}</main>
         ${footer()}
       </body>
