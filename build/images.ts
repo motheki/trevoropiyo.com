@@ -11,8 +11,6 @@ interface Dimensions {
  * module declaration in src/modules.d.ts.
  */
 const presets: Record<string, (source: Dimensions) => number> = {
-  // The header logo, drawn at 44px.
-  brand: () => 96,
   // The logo at the center of the hero orbit.
   emblem: () => 640,
   // Logos on project cards.

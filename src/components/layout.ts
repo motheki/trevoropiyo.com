@@ -1,6 +1,5 @@
 import { devClient, lazyScripts, script, styles } from "virtual:client-assets";
 import { type Html, html, raw } from "../html";
-import brandLogo from "../images/trevor-opiyo-llc-logo.webp?preset=brand";
 import siteLogo from "../images/trevor-opiyo-llc-logo.webp";
 import { GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE, absoluteUrl } from "../site";
 
@@ -34,21 +33,8 @@ function header(): Html {
   return html`
     <header class="site-header">
       <nav class="site-container navigation" aria-label="Main navigation">
-        <a href="/" class="brand" aria-label="${SITE_TITLE} — home">
-          <img
-            src="${brandLogo.src}"
-            alt=""
-            width="${brandLogo.width}"
-            height="${brandLogo.height}"
-            decoding="async"
-            class="brand-logo"
-          />
-          <span> Trevor Opiyo<span class="brand-caption">Software Developer</span> </span>
-        </a>
-        <div class="nav-links">
-          ${navLink("/#experience", "Experience")} ${navLink("/#projects", "Projects")}
-          ${navLink("/#services", "Expertise")}
-        </div>
+        ${navLink("/#experience", "Experience")} ${navLink("/#projects", "Projects")}
+        ${navLink("/#services", "Expertise")}
       </nav>
     </header>
   `;
