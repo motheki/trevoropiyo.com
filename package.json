@@ -1,14 +1,14 @@
 {
-  "name": "trevoropiyo",
+  "name": "trevorsblog",
   "version": "0.0.2",
   "type": "module",
   "scripts": {
-    "dev": "astro dev --host",
-    "build": "astro build",
-    "preview": "astro preview",
+    "dev": "cf dev",
+    "build": "cf build",
     "deploy": "cf deploy",
     "format": "bun fmt",
-    "format:check": "bun fmt --check"
+    "format:check": "bun fmt --check",
+    "generate-types": "cf workers types"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -25,7 +25,6 @@
   "devDependencies": {
     "@astrojs/compiler-rs": "0.5.3",
     "@astrojs/mdx": "8.1.6",
-    "@cloudflare/vite-plugin": "^2.0.0-rc.9",
     "@types/three": "^0.187.0",
     "cf": "^1.0.0-rc.7"
   }
