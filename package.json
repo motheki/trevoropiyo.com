@@ -3,15 +3,17 @@
   "version": "0.0.2",
   "type": "module",
   "scripts": {
-    "dev": "cf dev",
-    "build": "cf build",
-    "deploy": "cf deploy",
+    "dev": "bunx cf@latest dev",
+    "build": "bunx cf@latest build",
+    "deploy": "bunx cf@latest deploy ./dist",
+    "deploy:dry": "bunx cf@latest deploy ./dist --dry-run",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
-    "generate-types": "cf workers types"
+    "types": "bunx cf@latest workers types"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.5",
@@ -20,7 +22,8 @@
     "sanitize-html": "^2.18.2",
     "tailwindcss": "^4.3.5",
     "three": "^0.187.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.0"
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "0.5.3",

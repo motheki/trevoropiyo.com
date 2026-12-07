@@ -5,11 +5,11 @@ export default defineConfig({
     name: "trevorsblog",
     compatibilityDate: "2026-12-01",
     compatibilityFlags: ["global_fetch_strictly_public"],
-    env: {
-      ASSETS: bindings.assets(),
-    },
     observability: {
       enabled: true,
+    },
+    env: {
+      ASSETS: bindings.assets(),
     },
   },
 });

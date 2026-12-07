@@ -16,3 +16,5 @@ CLAUDE.md
 .env*
 !.env.example
 .cloudflare/
+
+worker-configuration.d.ts
