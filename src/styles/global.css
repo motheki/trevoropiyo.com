@@ -6,7 +6,6 @@
 @import "./project.css";
 @import "./orbit.css";
 @import "./home.css";
-@import "./case-study.css";
 
 @theme {
   --color-base: #080f1c;

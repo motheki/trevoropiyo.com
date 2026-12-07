@@ -1,7 +1,6 @@
-import type { Post } from "../content/posts";
-import { postPath } from "../content/posts";
 import { type Html, html } from "../html";
 import centerLogo from "../images/trevor-opiyo-llc-logo.webp?preset=emblem";
+import type { LogoTheme, Picture } from "../picture";
 import {
   SLAB_SIZE,
   fitSystem,
@@ -11,27 +10,26 @@ import {
 } from "../shared/orbit-layout";
 import { SITE_TITLE } from "../site";
 
+/** A logo in orbit. Selecting it goes to the part of the page with the same id. */
+export interface OrbitItem {
+  id: string;
+  name: string;
+  image: Picture;
+  theme: LogoTheme;
+}
+
 const percent = (value: number) => `${value.toFixed(2)}%`;
 
 /**
- * The site logo with project logos in orbit around it. This renders the static
+ * The site logo with employer and project logos in orbit around it. This renders the static
  * composition; the <orbit-hero> element (src/client/orbit-hero) upgrades it to
  * the WebGL scene, reusing these images as textures once they are decoded.
  */
-export function orbitHero(projects: Post[]): Html {
-  const items = projects.flatMap((post) => {
-    const { project } = post;
-    if (!project?.orbitImage) return [];
-    return [
-      {
-        id: post.id,
-        name: project.shortName ?? project.name,
-        href: postPath(post),
-        image: project.orbitImage,
-        background: project.theme === "light" ? "#ffffff" : "#000000",
-      },
-    ];
-  });
+export function orbitHero(logos: OrbitItem[]): Html {
+  const items = logos.map((logo) => ({
+    ...logo,
+    background: logo.theme === "light" ? "#ffffff" : "#000000",
+  }));
 
   // Lay the static version out with the same orbit math the scene uses.
   const tiles = items.map((item) => tileSize(item.image.width, item.image.height));
@@ -108,7 +106,7 @@ export function orbitHero(projects: Post[]): Html {
         ${items.map(
           (item, index) => html`
             <li>
-              <a href="${item.href}" data-orbit-link="${item.id}" data-orbit-name="${item.name}">
+              <a href="#${item.id}" data-orbit-link="${item.id}" data-orbit-name="${item.name}">
                 <span aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
                 ${item.name}
               </a>

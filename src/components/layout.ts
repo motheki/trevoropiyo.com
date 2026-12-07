@@ -5,7 +5,7 @@ import siteLogo from "../images/trevor-opiyo-llc-logo.webp";
 import { GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE, absoluteUrl } from "../site";
 
 export interface PageOptions {
-  /** The page's path on the site, such as `/blog/super-hn-reader/`. */
+  /** The page's path on the site, such as `/`. */
   path: string;
   title?: string;
   description?: string;
@@ -94,12 +94,6 @@ export function page({
         <link rel="stylesheet" href="${styles}" />
         <link rel="icon" type="image/webp" href="${siteLogo}" />
         <link rel="sitemap" href="/sitemap-index.xml" />
-        <link
-          rel="alternate"
-          type="application/rss+xml"
-          title="${SITE_TITLE}"
-          href="${absoluteUrl("/rss.xml")}"
-        />
         <link rel="canonical" href="${canonicalUrl}" />
         <link rel="me" href="${LINKEDIN_URL}" />
         <title>${title}</title>

@@ -8,14 +8,14 @@ interface Dimensions {
 /**
  * Widths an image can be imported at: `import logo from "./logo.png?preset=card"`.
  * Images are never enlarged past their own size. Each preset needs a matching
- * module declaration in src/images.d.ts.
+ * module declaration in src/modules.d.ts.
  */
 const presets: Record<string, (source: Dimensions) => number> = {
   // The header logo, drawn at 44px.
   brand: () => 96,
   // The logo at the center of the hero orbit.
   emblem: () => 640,
-  // Logos on project cards and case studies.
+  // Logos on project cards.
   card: () => 480,
   // Orbit satellites. Tiles keep a constant area, so wide wordmarks need more pixels.
   orbit: ({ width, height }) => (width > height * 1.2 ? 800 : 360),

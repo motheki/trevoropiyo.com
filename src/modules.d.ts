@@ -1,24 +1,19 @@
 // Modules that Vite plugins provide. See build/ for where each comes from.
 
-declare module "*.md" {
-  const post: import("./content/posts").Post;
-  export default post;
-}
-
 declare module "*?preset=brand" {
-  const picture: import("./content/posts").Picture;
+  const picture: import("./picture").Picture;
   export default picture;
 }
 declare module "*?preset=emblem" {
-  const picture: import("./content/posts").Picture;
+  const picture: import("./picture").Picture;
   export default picture;
 }
 declare module "*?preset=card" {
-  const picture: import("./content/posts").Picture;
+  const picture: import("./picture").Picture;
   export default picture;
 }
 declare module "*?preset=orbit" {
-  const picture: import("./content/posts").Picture;
+  const picture: import("./picture").Picture;
   export default picture;
 }
 
