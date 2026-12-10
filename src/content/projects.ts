@@ -1,5 +1,5 @@
-import ambianceLogo from "../images/ambiance-logo.webp?preset=card";
-import ambianceMark from "../images/ambiance-mark-dark.png?preset=orbit";
+import counterCultureLogo from "../images/counter-culture-logo.webp?preset=card";
+import counterCultureMark from "../images/counter-culture-mark-dark.png?preset=orbit";
 import superHnLogo from "../images/super-hn-logo.png?preset=card";
 import superHnOrbitLogo from "../images/super-hn-logo.png?preset=orbit";
 import type { LogoTheme, Picture } from "../picture";
@@ -39,16 +39,16 @@ export const projects: Project[] = [
     theme: "light",
   },
   {
-    id: "ambiance",
-    name: "Ambiance",
+    id: "counter-culture",
+    name: "Counter Culture",
     role: "Full-Stack Web Development",
     category: "Sports Data · Web Application",
     description:
-      "An NFL statistics explorer that connects player histories, team schedules, and game data through a focused, searchable web experience.",
-    tags: ["Next.js", "React", "Convex"],
-    website: "https://ambiance-five.vercel.app",
-    logo: ambianceLogo,
-    orbitLogo: ambianceMark,
+      "An NFL and college football statistics explorer that connects player histories, team schedules, and game data through a focused, searchable web experience.",
+    tags: ["React", "Convex", "Cloudflare Workers"],
+    website: "https://counter-culture.cc",
+    logo: counterCultureLogo,
+    orbitLogo: counterCultureMark,
     theme: "light",
   },
 ];
