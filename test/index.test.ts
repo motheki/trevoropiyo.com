@@ -3,7 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 const ORIGIN = "https://trevoropiyo.com";
 const ROLES = ["athletiq", "usbn", "systel", "nvenue"];
-const PROJECTS = ["super-hn", "ambiance"];
+const PROJECTS = ["super-hn", "counter-culture"];
 
 function get(path: string, init?: RequestInit) {
   return SELF.fetch(`${ORIGIN}${path}`, { redirect: "manual", ...init });
