@@ -14,7 +14,7 @@ export default defineConfig({
     },
     observability: {
       enabled: true,
-      headSamplingRate: 1,
+      headSamplingRate: 0.1,
       traces: {
         enabled: true,
         headSamplingRate: 0.01,
