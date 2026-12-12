@@ -17,23 +17,17 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0-rc.0",
-    "@cloudflare/vitest-plugin": "^1.8.3",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^24.0.0",
+    "@types/bun": "^1.4.5",
     "@types/three": "^0.187.0",
     "cf": "^1.0.0-rc.7",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
     "vite-imagetools": "^12.0.2",
-    "vite-plus": "1.4.0",
-    "vitest": "5.0.5"
+    "vite-plus": "1.4.0"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-    "vitest": "5.0.5"
-  },
-  "engines": {
-    "node": "^22.23.0 || ^24.22.0 || ^26.12.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0"
   }
 }
