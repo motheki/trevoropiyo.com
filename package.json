@@ -6,10 +6,10 @@
   "scripts": {
     "check": "vp check",
     "test": "vp test",
-    "dev": "bunx cf@latest dev",
-    "build": "bunx cf@latest build",
-    "deploy": "bunx cf@latest deploy",
-    "previews": "bunx cf@latest previews deploy"
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "previews": "cf previews deploy"
   },
   "dependencies": {
     "@fontsource/quantico": "^5.3.1",
@@ -18,7 +18,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0-rc.0",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/bun": "^1.4.5",
+    "@types/node": "^24.0.0",
     "@types/three": "^0.187.0",
     "cf": "^1.0.0-rc.7",
     "tailwindcss": "^4.3.5",
@@ -27,7 +27,5 @@
     "vite-imagetools": "^12.0.2",
     "vite-plus": "1.4.0"
   },
-  "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0"
-  }
+  "packageManager": "pnpm@12.29.0"
 }
