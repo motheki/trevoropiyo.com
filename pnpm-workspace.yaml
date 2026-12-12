@@ -1,0 +1,8 @@
+allowBuilds:
+  workerd: true
+
+overrides:
+  # Vite+ ships its own build of Vite; every package that asks for Vite gets it.
+  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
+  # That build is versioned as Vite+ (1.x), not as the Vite it tracks.
+  "vite:peer": "*"
