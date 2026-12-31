@@ -29,7 +29,7 @@ export function clientAssets({ styles, script }: ClientAssetsOptions): Plugin {
           client: {
             build: {
               manifest: true,
-              rollupOptions: { input: [styles, script] },
+              rolldownOptions: { input: [styles, script] },
               // three.js is loaded on demand, in a chunk of its own.
               chunkSizeWarningLimit: 700,
             },
