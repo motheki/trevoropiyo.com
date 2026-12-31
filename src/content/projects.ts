@@ -30,8 +30,8 @@ export const projects: Project[] = [
     role: "Web Development & Deployment",
     category: "Open Source · Reading Experience",
     description:
-      "A server-rendered Hacker News reader built with Astro and Cloudflare Workers, with a focus on readable discussions and resilient data access.",
-    tags: ["Astro", "TypeScript", "Cloudflare Workers"],
+      "A server-rendered Hacker News reader built with Void and Vite+ on Cloudflare Workers, with a focus on readable discussions and resilient data access.",
+    tags: ["Void", "Vite+", "TypeScript", "Cloudflare Workers"],
     website: "https://superhn.org",
     repository: "https://github.com/motheki/super-hacker-news",
     logo: superHnLogo,

@@ -1,3 +1,4 @@
+import type { ExportedHandler } from "void/cloudflare";
 import type { Html } from "./html";
 import { homePage } from "./pages/home";
 import { notFoundPage } from "./pages/not-found";
@@ -52,12 +53,20 @@ const routes = new Map<string, (request: Request) => Response>([
 ]);
 
 export default {
-  fetch(request) {
+  fetch(request, env) {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method Not Allowed", { status: 405, headers: { allow: "GET, HEAD" } });
     }
 
     const url = new URL(request.url);
+    // Void verifies the uploaded version before switching traffic to it.
+    if (url.pathname === "/__void/ready") {
+      return Response.json(
+        { ready: true, versionId: env.VERSION.id },
+        { headers: { "cache-control": "no-store" } },
+      );
+    }
+
     const route = routes.get(url.pathname);
     if (route) return route(request);
 
@@ -66,4 +75,4 @@ export default {
 
     return respond(notFoundPage(url.pathname), HTML, 404);
   },
-} satisfies ExportedHandler;
+} satisfies ExportedHandler<VoidGeneratedEnvBindings>;

@@ -1,10 +1,11 @@
 {
+  "extends": "./.void/tsconfig.json",
   "compilerOptions": {
     "target": "es2024",
-    "lib": ["es2024"],
+    "lib": ["es2024", "webworker"],
     "module": "preserve",
     "moduleResolution": "bundler",
-    "types": ["vite-plus/client"],
+    "types": ["void/env", "vite-plus/client"],
     "strict": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
@@ -12,6 +13,6 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["src", "cloudflare.config.ts", ".cloudflare/types"],
+  "include": ["src", "tests"],
   "exclude": ["src/client"]
 }
